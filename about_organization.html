@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КЭК - Сведения об образовательной организации</title>
+
+    <!-- Шрифт Mandali -->
+    <link href="https://fonts.googleapis.com/css2?family=Mandali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background: linear-gradient(135deg, #F8F5F5 0%, #EFEAEA 100%);
+            color: #4A3B3B;
+        }
+
+        /* Variables */
+        :root {
+            --primary: #EB4856;
+            --primary-hover: #D43F4C;
+            --primary-light: rgba(235, 72, 86, 0.1);
+            --text-dark: #4A3B3B;
+            --text-medium: #6B5C5C;
+            --border: #E5E5E5;
+        }
+
+        /* Сетка на фон */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(235, 72, 86, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(235, 72, 86, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            font-style: italic;
+            background: linear-gradient(135deg, #EB4856, #BF5050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s;
+            z-index: 200;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 80%;
+            max-width: 320px;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding: 80px 24px 24px;
+            overflow-y: auto;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-dropdown-title {
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px;
+            color: var(--text-dark);
+        }
+
+        .mobile-subnav {
+            padding-left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .mobile-subnav a {
+            font-size: 15px;
+            color: var(--text-medium);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .mobile-subnav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-buttons {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        /* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Хлебные крошки */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-medium);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb .active {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 40px;
+        }
+
+        /* Сетка тайлов */
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .tile-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .tile-link:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .tile-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .tile-icon svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .tile-content {
+            flex: 1;
+        }
+
+        .tile-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .tile-arrow {
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Адаптив */
+        @media (max-width: 1024px) {
+            .tiles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav, .header-actions {
+                display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 24px 16px;
+            }
+            .tiles-grid {
+                grid-template-columns: 1fr;
+            }
+            .tile-link {
+                padding: 16px 20px;
+            }
+            .tile-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-row">
+                <a href="/" class="logo">КЭК</a>
+
+                <nav class="nav">
+                    <a href="/" class="nav-link">Главная</a>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">О колледже ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">История</a>
+                            <a href="#" class="dropdown-item">Руководство</a>
+                            <a href="#" class="dropdown-item">Документы</a>
+                            <a href="#" class="dropdown-item">Вакансии</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">Абитуриенту ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">Приемная комиссия</a>
+                            <a href="#" class="dropdown-item">Специальности</a>
+                            <a href="#" class="dropdown-item">Правила приема</a>
+                        </div>
+                    </div>
+                    <a href="/studentam/" class="nav-link">Студентам</a>
+                    <a href="/spetsialnosti/" class="nav-link">Специальности</a>
+                    <a href="/3d-kolledzh/" class="nav-link">3D колледж</a>
+                    <a href="/kontakty/" class="nav-link">Контакты</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="btn-primary">Подать заявление</button>
+                </div>
+
+                <button class="burger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="menu-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close">✕</button>
+        <nav class="mobile-nav">
+            <a href="/" class="mobile-nav-link">Главная</a>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">О колледже ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">История</a>
+                    <a href="#">Руководство</a>
+                    <a href="#">Документы</a>
+                    <a href="#">Вакансии</a>
+                </div>
+            </div>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">Абитуриенту ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">Приемная комиссия</a>
+                    <a href="#">Специальности</a>
+                    <a href="#">Правила приема</a>
+                </div>
+            </div>
+            <a href="/studentam/" class="mobile-nav-link">Студентам</a>
+            <a href="/spetsialnosti/" class="mobile-nav-link">Специальности</a>
+            <a href="/3d-kolledzh/" class="mobile-nav-link">3D колледж</a>
+            <a href="/kontakty/" class="mobile-nav-link">Контакты</a>
+        </nav>
+        <div class="mobile-buttons">
+            <button class="btn-primary w-100">Подать заявление</button>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main-container">
+        <!-- Хлебные крошки -->
+        <div class="breadcrumb">
+            <a href="/">Главная</a>
+            <span>/</span>
+            <span class="active">Сведения об образовательной организации</span>
+        </div>
+
+        <h1>Сведения об образовательной организации</h1>
+
+        <!-- Сетка тайлов -->
+        <div class="tiles-grid">
+            <!-- 1. Основные сведения -->
+            <a href="about_org_main.html" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.5 12C3.5 10.6193 4.61929 9.5 6 9.5H42C43.3807 9.5 44.5 10.6193 44.5 12V36C44.5 37.3807 43.3807 38.5 42 38.5H6C4.61929 38.5 3.5 37.3807 3.5 36V12Z" stroke="#EB4856" stroke-width="3"/>
+                        <path d="M12.043 20.7588H33.1626" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M12.043 27.2412H21.3711" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Основные сведения</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 2. Структура и органы управления -->
+            <a href="/svedeniya-ob-organizatsii/struktura-i-organy-upravleniya-obrazovatelnoy-organizatsiey/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.9957 18.0399C23.9957 23.9999 12.6797 23.9999 12.6797 29.9599V33M35.3157 33V29.9599C35.3157 23.9999 23.9997 23.9999 23.9997 18.0399V14.8621" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M31.1969 5.48193H16.7969V14.7419H31.1969V5.48193Z" stroke="#EB4856" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M19.8806 33.2598H5.47656V42.5198H19.8806V33.2598Z" stroke="#EB4856" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M42.5134 33.2598H28.1094V42.5198H42.5134V33.2598Z" stroke="#EB4856" stroke-width="3" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Структура и органы управления образовательной организацией</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 3. Документы -->
+            <a href="/svedeniya-ob-organizatsii/dokumenty/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.5 6C9.5 5.72386 9.72386 5.5 10 5.5H27.7594C27.8896 5.5 28.0147 5.55076 28.108 5.6415L38.3485 15.5976C38.4454 15.6917 38.5 15.821 38.5 15.9561V42C38.5 42.2761 38.2761 42.5 38 42.5H10C9.72386 42.5 9.5 42.2761 9.5 42V6Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M16.7305 28.332H25.8133" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M16.7305 21.3003H31.263" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Документы</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 4. Образование -->
+            <a href="/svedeniya-ob-organizatsii/obrazovanie/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M37.6109 8.23511C38.417 9.3504 39.1011 10.5533 39.6489 11.8235C40.6717 14.1951 41.1977 16.7512 41.1946 19.334C41.1946 29.8052 32.7057 38.2942 22.2344 38.2942C19.6516 38.2973 17.0955 37.7713 14.7239 36.7485C13.3841 36.1707 12.1193 35.4413 10.9531 34.577" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M21.9316 31.68C28.9181 31.68 34.5819 26.0163 34.5819 19.0297C34.5819 12.0431 28.9181 6.37939 21.9316 6.37939C14.945 6.37939 9.28125 12.0431 9.28125 19.0297C9.28125 26.0163 14.945 31.68 21.9316 31.68Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M21.9297 45.037L21.9297 38.2944" stroke="#EB4856" stroke-width="3"/>
+                        <path d="M29.5927 45.5026C29.644 45.7739 29.4143 46 29.1382 46L14.7266 46C14.4504 46 14.2208 45.7739 14.2721 45.5026C14.5739 43.9078 16.3267 43.1104 18.0795 43.1104L25.7853 43.1104C27.5381 43.1104 29.2909 43.9078 29.5927 45.5026Z" fill="#EB4856" stroke="#EB4856"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Образование</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 5. Руководство -->
+            <a href="/svedeniya-ob-organizatsii/rukovodstvo/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30.3697 36.7733L25.1706 41.8143C24.5227 42.4464 23.4798 42.4464 22.8319 41.8143L17.6328 36.7733L22.5799 17.4531H25.4518L30.3697 36.7733Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M11.0742 6.03442C19.0119 10.8666 28.9823 10.8666 36.92 6.03442" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M24.8832 17.4931H23.1133C21.1854 17.4931 19.6367 15.9286 19.6367 14.0165V9.76562H28.3755V14.0165C28.3597 15.9444 26.8111 17.4931 24.8832 17.4931Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Руководство</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 6. Педагогический состав -->
+            <a href="/svedeniya-ob-organizatsii/pedagogicheskiy-sostav/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.8476 4.5C13.4294 4.5 13.0283 4.66614 12.7326 4.96186C12.4369 5.25758 12.2708 5.65867 12.2708 6.07689V10.9444C12.2708 11.3626 12.4369 11.7637 12.7326 12.0594C13.0283 12.3552 13.4294 12.5213 13.8476 12.5213C14.2659 12.5213 14.6669 12.3552 14.9627 12.0594C15.2584 11.7637 15.4245 11.3626 15.4245 10.9444V7.65377H42.3463V30.3453H28.5041C28.0859 30.3453 27.6848 30.5114 27.389 30.8072C27.0933 31.1029 26.9272 31.504 26.9272 31.9222C26.9272 32.3404 27.0933 32.7415 27.389 33.0372C27.6848 33.3329 28.0859 33.4991 28.5041 33.4991H43.9231C44.3414 33.4991 44.7424 33.3329 45.0382 33.0372C45.3339 32.7415 45.5 32.3404 45.5 31.9222V6.07689C45.5 5.65867 45.3339 5.25759 45.0382 4.96186C44.7424 4.66613 44.3414 4.5 43.9231 4.5H13.8476Z" fill="#EB4856"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Педагогический состав</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 7. Материально-техническое обеспечение -->
+            <a href="/svedeniya-ob-organizatsii/materialno-tehnicheskoe-obespechenie-i-dostupnaya-sreda/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.62028 5.58203C5.33828 5.58203 3.48828 7.43203 3.48828 9.69403V13.704H6.51028" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M19.9571 34.49V38.498C19.9571 40.78 18.1271 42.61 15.8451 42.61C13.5631 42.61 11.7331 40.78 11.7331 38.498V9.69403C11.7331 7.43203 9.88309 5.58203 7.62109 5.58203H33.6291C35.8911 5.58203 37.7411 7.43203 37.7411 9.69403V34.49" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M19.9558 34.49H44.7418V38.498C44.7418 40.78 42.9118 42.61 40.6298 42.61H15.8438" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Материально-техническое обеспечение и оснащенность образовательного процесса. Доступная среда</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 8. Платные образовательные услуги -->
+            <a href="/svedeniya-ob-organizatsii/platnye-obrazovatelnye-uslugi/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M37.7411 40.498V11.694C37.7411 9.43203 35.8911 7.58203 33.6291 7.58203H7.62109C9.88309 7.58203 11.7331 9.43203 11.7331 11.694V40.498" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M37.7424 40.498L33.4144 38.418L29.0824 40.498L24.7504 38.418L20.4164 40.498L16.0744 38.418L11.7344 40.498" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M21.1992 31.372V16.708" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M21.1992 16.708H26.8932C29.1992 16.708 30.7272 17.882 30.7272 20.188C30.7272 22.494 29.1992 23.668 26.8932 23.668H21.1992" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M25.9821 28.4639H18.7461" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Платные образовательные услуги</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 9. Финансово-хозяйственная деятельность -->
+            <a href="/svedeniya-ob-organizatsii/finansovo-hozyaystvennaya-deyatelnost/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32.2611 30.7239C39.4729 30.7239 45.3191 28.5247 45.3191 25.8119C45.3191 23.0991 39.4729 20.8999 32.2611 20.8999" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M45.3191 32.604C45.3191 35.316 39.4731 37.516 32.2611 37.516C29.9924 37.516 27.8589 37.2983 26 36.9154" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M45.3203 25.812V32.604" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M17.6016 38.918C25.8406 38.918 32.5196 32.239 32.5196 24C32.5196 15.761 25.8406 9.08203 17.6016 9.08203C9.36261 9.08203 2.68359 15.761 2.68359 24C2.68359 32.239 9.36261 38.918 17.6016 38.918Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M14.3828 31.7597V17.0957" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M14.3828 17.0957H20.0768C22.3828 17.0957 23.9108 18.2697 23.9108 20.5757C23.9108 22.8817 22.3828 24.0557 20.0768 24.0557H14.3828" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M19.1637 28.8496H11.9297" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Финансово-хозяйственная деятельность</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 10. Вакантные места -->
+            <a href="/svedeniya-ob-organizatsii/vakantnye-mesta-dlya-priema-i-perevoda-obuchayuschihsya/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.098 7H28.8107C30.6824 7 32.0972 8.69513 31.7623 10.5367L29.6456 22.1789C29.5591 22.6544 29.145 23 28.6617 23H19.0959C18.6078 23 18.1911 22.6477 18.1098 22.1665L16.1399 10.4995C15.8308 8.66899 17.2416 7 19.098 7ZM19.098 4H28.8107C32.5541 4 35.3836 7.39027 34.7139 11.0733L33.0909 20H34.4974C37.2045 20 39.116 22.6521 38.2599 25.2203C36.9103 29.2691 33.1214 32 28.8536 32H25.5V41H28C29.8265 41 31.6531 41.8341 31.9562 43.5022C32.0055 43.7739 31.7761 44 31.5 44H16.5C16.2239 44 15.9945 43.7739 16.0438 43.5022C16.3469 41.8341 18.1735 41 20 41H22.5V32H18.9512C14.6483 32 10.8472 29.1975 9.57477 25.0871C8.79282 22.5611 10.681 20 13.3253 20H14.7016L13.1818 10.9989C12.5636 7.33798 15.3852 4 19.098 4ZM15.2227 23H13.3253C12.7016 23 12.2561 23.6041 12.4406 24.2C13.3241 27.0541 15.9635 29 18.9512 29H28.8536C31.8301 29 34.4726 27.0953 35.4139 24.2716C35.6224 23.646 35.1568 23 34.4974 23H32.5348C32.0831 24.7538 30.4971 26 28.6617 26H19.0959C17.2585 26 15.6738 24.7517 15.2227 23Z" fill="#EB4856"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Вакантные места для приёма и перевода обучающихся</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 11. Стипендии и меры поддержки -->
+            <a href="/svedeniya-ob-organizatsii/stipendii-i-mery-podderzhki-obuchayuschihsya/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28.8466 39.0841C33.7286 37.1501 38.3786 34.7081 42.7246 31.8021C44.7966 30.4161 43.2186 27.1861 40.8386 27.9241L29.9546 31.2961H21.5586" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M5.30859 32.8241L15.3226 26.2121C16.4206 25.4881 17.7066 25.1021 19.0206 25.1021H27.1666C28.8766 25.1021 30.2646 26.4881 30.2646 28.2001C30.2646 29.9101 28.8786 31.2981 27.1666 31.2981H25.4886" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M13.4453 37.7642C18.5053 38.8342 23.6773 39.2782 28.8453 39.0842" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M13.4466 37.7642L5.30859 43.1382" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M24.9727 19.6839C25.2447 19.0259 25.6447 18.4339 26.1407 17.9379C27.1147 16.9639 28.4607 16.3599 29.9487 16.3599C32.9227 16.3599 35.3347 18.7699 35.3347 21.7459C35.3347 22.7399 35.0647 23.6699 34.5967 24.4699" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M20.8421 16.246C18.8781 15.442 17.4961 13.512 17.4961 11.26C17.4961 8.28602 19.9061 5.87402 22.8821 5.87402C25.8581 5.87402 28.2681 8.28402 28.2681 11.26" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Стипендии и меры поддержки обучающихся</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 12. Международное сотрудничество -->
+            <a href="/svedeniya-ob-organizatsii/mezhdunarodnoe-sotrudnichestvo/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M30.0796 39.8806C36.0203 37.6049 40.3585 32.0916 40.9347 25.5H33.9723C33.7552 31.356 32.2773 36.5101 30.0796 39.8806ZM24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44ZM17.9204 8.11937C11.9797 10.3951 7.64154 15.9084 7.06527 22.5H14.0277C14.2448 16.644 15.7227 11.4899 17.9204 8.11937ZM17.0299 22.5C17.2114 17.9676 18.2049 14.0141 19.6122 11.1995C21.2624 7.89913 22.9871 7 24 7C25.0129 7 26.7376 7.89913 28.3878 11.1995C29.7951 14.0141 30.7886 17.9676 30.9701 22.5H17.0299ZM17.0299 25.5C17.2114 30.0324 18.2049 33.9859 19.6122 36.8005C21.2624 40.1009 22.9871 41 24 41C25.0129 41 26.7376 40.1009 28.3878 36.8005C29.7951 33.9859 30.7886 30.0324 30.9701 25.5H17.0299ZM14.0277 25.5C14.2448 31.356 15.7227 36.5101 17.9204 39.8806C11.9797 37.6049 7.64154 32.0916 7.06527 25.5H14.0277ZM33.9723 22.5C33.7552 16.644 32.2773 11.4899 30.0796 8.11937C36.0203 10.3951 40.3585 15.9084 40.9347 22.5H33.9723Z" fill="#EB4856"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Международное сотрудничество</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 13. Организация питания -->
+            <a href="/svedeniya-ob-organizatsii/organizatsiya-pitaniya-v-obrazovatelnoy-organizatsii/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32.6406 25.8597V37.3597C32.6406 38.8697 33.8646 40.0917 35.3726 40.0917C36.8826 40.0917 38.1046 38.8677 38.1046 37.3597V23.9077" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M34.474 7.75594C31.232 13.1679 29.564 19.4639 29.656 25.8599H38.106V8.81594C38.108 6.84594 35.486 6.06594 34.474 7.75594Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M9.89453 7.90576V15.7658C9.89453 17.7618 11.4185 19.3818 13.3625 19.5778V37.3598C13.3625 38.8698 14.5865 40.0918 16.0945 40.0918C17.6025 40.0918 18.8265 38.8678 18.8265 37.3598V19.5778C20.7705 19.3838 22.2945 17.7618 22.2945 15.7658V7.90576" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M16.0938 13.7437V7.90771" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Организация питания в образовательной организации</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+
+            <!-- 14. Образовательные стандарты -->
+            <a href="/svedeniya-ob-organizatsii/obrazovatelnye-standarty-i-trebovaniya/" class="tile-link">
+                <div class="tile-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24.0012 41.3022C21.8312 41.3022 20.2512 38.4042 18.3632 37.6182C16.4072 36.8042 13.2472 37.7042 11.7712 36.2302C10.2952 34.7542 11.1952 31.5942 10.3832 29.6382C9.59722 27.7482 6.69922 26.1702 6.69922 24.0002C6.69922 21.8302 9.59722 20.2502 10.3832 18.3622C11.1972 16.4062 10.2972 13.2462 11.7712 11.7702C13.2472 10.2942 16.4072 11.1942 18.3632 10.3822C20.2532 9.59624 21.8312 6.69824 24.0012 6.69824C26.1712 6.69824 27.7512 9.59624 29.6392 10.3822C31.5952 11.1962 34.7552 10.2962 36.2312 11.7702C37.7072 13.2462 36.8072 16.4062 37.6192 18.3622C38.4052 20.2522 41.3032 21.8302 41.3032 24.0002C41.3032 26.1702 38.4052 27.7502 37.6192 29.6382C36.8052 31.5942 37.7052 34.7542 36.2312 36.2302C34.7552 37.7062 31.5952 36.8062 29.6392 37.6182C27.7512 38.4042 26.1712 41.3022 24.0012 41.3022Z" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M16.9766 24.1083L21.6206 28.7523L30.9066 19.4663" stroke="#EB4856" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="tile-content">
+                    <div class="tile-text">Образовательные стандарты и требования</div>
+                </div>
+                <div class="tile-arrow">→</div>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Бургер меню
+        const burger = document.querySelector('.burger-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeBtn = document.querySelector('.mobile-close');
+        const overlay = document.querySelector('.menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        if (burger) burger.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+    </script>
+</body>
+</html>

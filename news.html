@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КЭК - Новости и события</title>
+
+    <!-- Шрифт Mandali -->
+    <link href="https://fonts.googleapis.com/css2?family=Mandali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background: linear-gradient(135deg, #F8F5F5 0%, #EFEAEA 100%);
+            color: #4A3B3B;
+        }
+
+        /* Variables */
+        :root {
+            --primary: #EB4856;
+            --primary-hover: #D43F4C;
+            --primary-light: rgba(235, 72, 86, 0.1);
+            --text-dark: #4A3B3B;
+            --text-medium: #6B5C5C;
+            --border: #E5E5E5;
+        }
+
+        /* Сетка на фон */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(235, 72, 86, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(235, 72, 86, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            font-style: italic;
+            background: linear-gradient(135deg, #EB4856, #BF5050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s;
+            z-index: 200;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-medium);
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 80%;
+            max-width: 320px;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding: 80px 24px 24px;
+            overflow-y: auto;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-dropdown-title {
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px;
+            color: var(--text-dark);
+        }
+
+        .mobile-subnav {
+            padding-left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .mobile-subnav a {
+            font-size: 15px;
+            color: var(--text-medium);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .mobile-subnav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-buttons {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        /* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Хлебные крошки */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-medium);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb .active {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 32px;
+        }
+
+        /* Фильтры */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            font-family: 'Mandali', sans-serif;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        /* Сетка новостей */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            display: block;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            font-size: 13px;
+            color: var(--text-medium);
+            margin-bottom: 12px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        /* Кнопка "Показать ещё" */
+        .load-more-wrapper {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 14px;
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Адаптив */
+        @media (max-width: 1024px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .nav,
+            .header-actions {
+                display: none;
+            }
+
+            .burger-btn {
+                display: flex;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 24px 16px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-row">
+                <!-- Логотип -->
+                <a href="/" class="logo-kek">КЭК</a>
+
+                <!-- Навигация (горизонтально) -->
+                <nav class="nav">
+                    <a href="/" class="nav-link active">Главная</a>
+
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger"><a href="about.html">О колледже ▼</a></span>
+                        <div class="dropdown-content">
+                            <a href="news.html" class="dropdown-item">Новости и события</a>
+                            <a href="about_organization.html" class="dropdown-item">Сведения об организации</a>
+                            <a href="#" class="dropdown-item">Профессионалитет</a>
+                            <a href="#" class="dropdown-item">Педагогам и сотрудникам</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">Абитуриенту ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">Приемная комиссия</a>
+                            <a href="#" class="dropdown-item">Фотогалерея</a>
+                            <a href="#" class="dropdown-item">Правила приема</a>
+                            <a href="#" class="dropdown-item">Навигатор по сайту</a>
+                        </div>
+                    </div>
+
+                    <a href="/studentam/" class="nav-link">Студентам</a>
+                    <a href="/spetsialnosti/" class="nav-link">Специальности</a>
+                    <a href="/3d-kolledzh/" class="nav-link">3D колледж</a> <!-- 👈 ЭТО ДОБАВИТЬ -->
+                    <a href="/kontakty/" class="nav-link">Контакты</a>
+                </nav>
+
+                <!-- Кнопка -->
+                <button class="btn-primary">Подать заявление</button>
+
+                <button class="burger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="menu-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close">✕</button>
+        <nav class="mobile-nav">
+            <a href="/" class="mobile-nav-link">Главная</a>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">О колледже ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">История</a>
+                    <a href="#">Руководство</a>
+                    <a href="#">Документы</a>
+                    <a href="#">Вакансии</a>
+                </div>
+            </div>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">Абитуриенту ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">Приемная комиссия</a>
+                    <a href="#">Специальности</a>
+                    <a href="#">Правила приема</a>
+                </div>
+            </div>
+            <a href="/studentam/" class="mobile-nav-link">Студентам</a>
+            <a href="/spetsialnosti/" class="mobile-nav-link">Специальности</a>
+            <a href="/3d-kolledzh/" class="mobile-nav-link">3D колледж</a>
+            <a href="/kontakty/" class="mobile-nav-link">Контакты</a>
+        </nav>
+        <div class="mobile-buttons">
+            <button class="btn-primary w-100">Подать заявление</button>
+        </div>
+    </div>
+
+    <!-- Поиск -->
+    <div class="search-overlay"></div>
+    <div class="search-modal">
+        <form action="/search/">
+            <input type="text" placeholder="Поиск по сайту...">
+        </form>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main-container">
+        <!-- Хлебные крошки -->
+        <div class="breadcrumb">
+            <a href="/">Главная</a>
+            <span>/</span>
+            <span class="active">Новости и события</span>
+        </div>
+
+        <h1>Новости и события</h1>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <input type="text" class="search-input" placeholder="Поиск по названию..." id="searchNews">
+            <input type="date" class="search-input" id="dateFilter" style="max-width: 180px;">
+        </div>
+
+        <!-- Сетка новостей -->
+        <div class="news-grid" id="newsGrid">
+            <!-- Новости будут загружены через JS -->
+        </div>
+
+        <!-- Кнопка "Показать ещё" -->
+        <div class="load-more-wrapper" id="loadMoreWrapper">
+            <button class="btn-outline" id="loadMoreBtn">Показать ещё</button>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8 pt-8 border-t border-gray-200 ">
+            <div>
+                <h3 class="font-bold mb-4">О нас</h3>
+                <ul class="space-y-2 text-sm text-[#6B5C5C]">
+                    <li><a href="/o-nas/" class="hover:text-[#EB4856]">История</a></li>
+                    <li><a href="/o-nas/rukovodstvo/" class="hover:text-[#EB4856]">Руководство</a></li>
+                    <li><a href="/o-nas/dokumenty/" class="hover:text-[#EB4856]">Документы</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold mb-4">Студентам</h3>
+                <ul class="space-y-2 text-sm text-[#6B5C5C]">
+                    <li><a href="/studentam/raspisanie/" class="hover:text-[#EB4856]">Расписание</a></li>
+                    <li><a href="/studentam/biblioteka/" class="hover:text-[#EB4856]">Библиотека</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold mb-4">Контакты</h3>
+                <ul class="space-y-2 text-sm text-[#6B5C5C]">
+                    <li>+7(81742) 2-14-02</li>
+                    <li>kaduienergycol@kpt35.ru</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold mb-4">Правовая информация</h3>
+                <ul class="space-y-2 text-sm text-[#6B5C5C]">
+                    <li><a href="/policy/" class="hover:text-[#EB4856]">Политика конфиденциальности</a></li>
+                    <li><a href="/protivodeystvie-korruptsii/" class="hover:text-[#EB4856]">Противодействие
+                            коррупции</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+
+    <style>
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-modal {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            z-index: 201;
+            display: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-modal input {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Mandali', sans-serif;
+            border: 1px solid #E5E5E5;
+            border-radius: 12px;
+            outline: none;
+        }
+    </style>
+
+    <script>
+        // Данные новостей (из твоего HTML)
+        const newsData = [
+            {
+                date: "02 апреля 2026 г.",
+                title: "16 апреля 2026 года состоится Единый День открытых дверей!",
+                image: "/netcat_files/generated/37/74/336x189/247/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/16-aprelya-2026-goda-sostoitsya-edinyy-den-otkrytyh-dverey.html"
+            },
+            {
+                date: "02 апреля 2026 г.",
+                title: "Смех, радость и улыбка — лучший подарок!",
+                image: "/netcat_files/generated/37/74/336x189/248/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/smeh-radost-i-ulybka-luchshiy-podarok.html"
+            },
+            {
+                date: "02 апреля 2026 г.",
+                title: "Профилактика мошенничества: встреча с практикантами МВД",
+                image: "/netcat_files/generated/37/74/336x189/250/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/profilaktika-moshennichestva-vstrecha-s-praktikantami-mvd.html"
+            },
+            {
+                date: "01 апреля 2026 г.",
+                title: "Квиз «Я выбираю»: битва умов в нашем колледже!",
+                image: "/netcat_files/generated/37/74/336x189/246/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/kviz-ya-vybirayu-bitva-umov-v-nashem-kolledzhe.html"
+            },
+            {
+                date: "01 апреля 2026 г.",
+                title: "Мероприятие о главном: ЗОЖ в нашем колледже",
+                image: "/netcat_files/generated/37/74/336x189/249/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/meropriyatie-o-glavnom-zozh-v-nashem-kolledzhe.html"
+            },
+            {
+                date: "31 марта 2026 г.",
+                title: "Профилактика безопасности: встреча с представителем Следственного комитета",
+                image: "/netcat_files/generated/37/74/336x189/245/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/profilaktika-bezopasnosti-vstrecha-s-predstavitelem-sledstvennogo-komiteta.html"
+            },
+            {
+                date: "30 марта 2026 г.",
+                title: "Практическое занятие студентов ЗЧС 2 и 3 курса",
+                image: "/netcat_files/generated/37/74/336x189/244/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/prakticheskoe-zanyatie-studentov-zchs-2-i-3-kursa.html"
+            },
+            {
+                date: "29 марта 2026 г.",
+                title: "Алина Круглова представила колледж на чемпионате «Абилимпикс»",
+                image: "/netcat_files/generated/37/74/336x189/243/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/alina-kruglova-predstavila-kolledzh-na-chempionate-abilimpix.html"
+            },
+            {
+                date: "28 марта 2026 г.",
+                title: "В здоровом теле — здоровый дух!",
+                image: "/netcat_files/generated/37/74/336x189/242/556ce0a356110c5b08410a1b02cd8c6b.jpg",
+                link: "/novosti-i-sobytiya/v-zdorovom-tele-zdorovyy-duh.html"
+            }
+        ];
+
+        let visibleCount = 6;
+        const newsGrid = document.getElementById('newsGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+        const searchInput = document.getElementById('searchNews');
+        const dateFilter = document.getElementById('dateFilter');
+
+        function renderNews() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const dateValue = dateFilter.value;
+
+            let filtered = [...newsData];
+
+            if (searchTerm) {
+                filtered = filtered.filter(news =>
+                    news.title.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (dateValue) {
+                filtered = filtered.filter(news => {
+                    const parts = news.date.match(/(\d+) (\w+) (\d+) г\./);
+                    if (!parts) return false;
+                    const months = {
+                        'января': '01', 'февраля': '02', 'марта': '03', 'апреля': '04',
+                        'мая': '05', 'июня': '06', 'июля': '07', 'августа': '08',
+                        'сентября': '09', 'октября': '10', 'ноября': '11', 'декабря': '12'
+                    };
+                    const newsDate = `${parts[3]}-${months[parts[2]]}-${parts[1].padStart(2, '0')}`;
+                    return newsDate === dateValue;
+                });
+            }
+
+            const visible = filtered.slice(0, visibleCount);
+
+            if (visible.length === 0) {
+                newsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:48px;">Новостей не найдено</div>';
+                loadMoreWrapper.style.display = 'none';
+                return;
+            }
+
+            newsGrid.innerHTML = visible.map(news => `
+                <a href="${news.link}" class="news-card">
+                    <img src="${news.image}" alt="${news.title}" class="news-image" onerror="this.src='https://placehold.co/336x189/EB4856/white?text=КЭК'">
+                    <div class="news-content">
+                        <div class="news-date">${news.date}</div>
+                        <div class="news-title">${news.title}</div>
+                    </div>
+                </a>
+            `).join('');
+
+            if (visibleCount >= filtered.length) {
+                loadMoreWrapper.style.display = 'none';
+            } else {
+                loadMoreWrapper.style.display = 'block';
+            }
+        }
+
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCount += 6;
+            renderNews();
+        });
+
+        searchInput.addEventListener('input', () => {
+            visibleCount = 6;
+            renderNews();
+        });
+
+        dateFilter.addEventListener('change', () => {
+            visibleCount = 6;
+            renderNews();
+        });
+
+        renderNews();
+
+        // Бургер меню
+        const burger = document.querySelector('.burger-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeBtn = document.querySelector('.mobile-close');
+        const overlay = document.querySelector('.menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        if (burger) burger.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // Поиск
+        const searchBtn = document.querySelector('.search-btn');
+        const searchOverlay = document.querySelector('.search-overlay');
+        const searchModal = document.querySelector('.search-modal');
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => {
+                searchOverlay.classList.add('active');
+                searchModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        if (searchOverlay) {
+            searchOverlay.addEventListener('click', () => {
+                searchOverlay.classList.remove('active');
+                searchModal.style.display = 'none';
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+</body>
+
+</html>

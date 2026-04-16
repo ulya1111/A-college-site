@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КЭК - Педагогам и сотрудникам</title>
+
+    <!-- Шрифт Mandali -->
+    <link href="https://fonts.googleapis.com/css2?family=Mandali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background: linear-gradient(135deg, #F8F5F5 0%, #EFEAEA 100%);
+            color: #4A3B3B;
+        }
+
+        :root {
+            --primary: #EB4856;
+            --primary-hover: #D43F4C;
+            --primary-light: rgba(235, 72, 86, 0.1);
+            --text-dark: #4A3B3B;
+            --text-medium: #6B5C5C;
+            --border: #E5E5E5;
+        }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(235, 72, 86, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(235, 72, 86, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            font-style: italic;
+            background: linear-gradient(135deg, #EB4856, #BF5050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s;
+            z-index: 200;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 80%;
+            max-width: 320px;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding: 80px 24px 24px;
+            overflow-y: auto;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-dropdown-title {
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px;
+            color: var(--text-dark);
+        }
+
+        .mobile-subnav {
+            padding-left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .mobile-subnav a {
+            font-size: 15px;
+            color: var(--text-medium);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .mobile-subnav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-buttons {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        /* Main content */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-medium);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb .active {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 24px;
+            margin-top: 48px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Layout */
+        .two-columns {
+            display: flex;
+            gap: 48px;
+        }
+
+        .main-col {
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        /* Sidebar nav */
+        .sidebar-nav {
+            position: sticky;
+            top: 90px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-nav-title {
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-nav-list {
+            list-style: none;
+        }
+
+        .sidebar-nav-list li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav-list a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav-list a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        /* External link */
+        .external-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+        }
+
+        .external-link:last-child {
+            border-bottom: none;
+        }
+
+        .external-link-content {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .external-link-content:hover {
+            text-decoration: underline;
+        }
+
+        .external-link-icon {
+            color: var(--text-medium);
+        }
+
+        /* Document item */
+        .document-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .document-item:last-child {
+            border-bottom: none;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .document-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .document-title {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .document-title:hover {
+            text-decoration: underline;
+        }
+
+        .document-size {
+            font-size: 13px;
+            color: var(--text-medium);
+            margin-top: 4px;
+        }
+
+        .document-download {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .download-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .download-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Text content */
+        .text-content {
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        .text-content p {
+            margin-bottom: 16px;
+        }
+
+        .text-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Personal data policy */
+        .personal-data-policy {
+            font-size: 13px;
+            color: var(--text-medium);
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 32px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .two-columns {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                order: -1;
+                margin-bottom: 32px;
+            }
+            .sidebar-nav {
+                position: static;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav, .header-actions {
+                display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 24px 16px;
+            }
+            .document-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .document-download {
+                margin-left: 44px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <header class="header">
+        <div class="header-container">
+            <div class="header-row">
+                <a href="/" class="logo">КЭК</a>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Главная</a>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">О колледже ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">История</a>
+                            <a href="#" class="dropdown-item">Руководство</a>
+                            <a href="#" class="dropdown-item">Документы</a>
+                            <a href="#" class="dropdown-item">Вакансии</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">Абитуриенту ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">Приемная комиссия</a>
+                            <a href="#" class="dropdown-item">Специальности</a>
+                            <a href="#" class="dropdown-item">Правила приема</a>
+                        </div>
+                    </div>
+                    <a href="/studentam/" class="nav-link">Студентам</a>
+                    <a href="/spetsialnosti/" class="nav-link">Специальности</a>
+                    <a href="/3d-kolledzh/" class="nav-link">3D колледж</a>
+                    <a href="/kontakty/" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-primary">Подать заявление</button>
+                </div>
+                <button class="burger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close">✕</button>
+        <nav class="mobile-nav">
+            <a href="/" class="mobile-nav-link">Главная</a>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">О колледже ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">История</a>
+                    <a href="#">Руководство</a>
+                    <a href="#">Документы</a>
+                    <a href="#">Вакансии</a>
+                </div>
+            </div>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">Абитуриенту ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">Приемная комиссия</a>
+                    <a href="#">Специальности</a>
+                    <a href="#">Правила приема</a>
+                </div>
+            </div>
+            <a href="/studentam/" class="mobile-nav-link">Студентам</a>
+            <a href="/spetsialnosti/" class="mobile-nav-link">Специальности</a>
+            <a href="/3d-kolledzh/" class="mobile-nav-link">3D колледж</a>
+            <a href="/kontakty/" class="mobile-nav-link">Контакты</a>
+        </nav>
+        <div class="mobile-buttons">
+            <button class="btn-primary w-100">Подать заявление</button>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <div class="breadcrumb">
+            <a href="/">Главная</a>
+            <span>/</span>
+            <span class="active">Педагогам и сотрудникам</span>
+        </div>
+
+        <h1>Педагогам и сотрудникам</h1>
+
+        <div class="two-columns">
+            <div class="main-col">
+                <!-- Методические материалы -->
+                <section id="metodicheskie-materialy">
+                    <h2>Методические материалы</h2>
+                    <div class="card">
+                        <div class="text-content">
+                            <p>Сообщество создано для информационного обеспечения педагогических работников в сфере профессионального образования. Актуальный контент и материалы для решения ваших задач.</p>
+                        </div>
+                        <a href="https://vk.com/club194461814" target="_blank" class="external-link">
+                            <span class="external-link-content">Среднее профобразование Вологодской области (сообщество VK)</span>
+                            <span class="external-link-icon">↗</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Меры поддержки молодых преподавателей -->
+                <section id="mery-podderzhki">
+                    <h2>Меры поддержки молодых преподавателей</h2>
+                    <div class="card">
+                        <div class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EB4856" stroke-width="1.5">
+                                        <path d="M4 4H20V20H4V4Z" stroke="currentColor" fill="white"/>
+                                        <path d="M8 8H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 16H13" stroke="currentColor" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <a href="#" class="document-title">Постановление Правительства Вологодской области</a>
+                                    <div class="document-size">55 Кб</div>
+                                </div>
+                            </div>
+                            <div class="document-download">
+                                <a href="#" class="download-link">Скачать</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Аттестация и повышение квалификации -->
+                <section id="attestatsiya">
+                    <h2>Аттестация и повышение квалификации</h2>
+                    <div class="card">
+                        <a href="https://viro35.ru/?page_id=487" target="_blank" class="external-link">
+                            <span class="external-link-content">Документы для аттестации</span>
+                            <span class="external-link-icon">↗</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Профсоюзная организация -->
+                <section id="profsoyuz">
+                    <h2>Профсоюзная организация</h2>
+                    <div class="card">
+                        <div class="text-content">
+                            <p><em>Отраслевое соглашение</em> по <em>государственным организациям сферы образования Вологодской области</em> принято в 2025 году.</p>
+                        </div>
+                        <a href="https://vk.com/vologda_profo" target="_blank" class="external-link">
+                            <span class="external-link-content">Вологодская областная организация общероссийского профсоюза образования</span>
+                            <span class="external-link-icon">↗</span>
+                        </a>
+                        <div class="text-content" style="margin-top: 20px;">
+                            <p>Министром образования Вологодской области Екатериной Целиковой и председателем Вологодской областной организации Общероссийского Профсоюза образования Светланой Павлушковой подписано Отраслевое соглашение по государственным организациям сферы образования Вологодской области на 2025 - 2028 годы.</p>
+                            <p>Соглашение призвано гарантировать стабильную и эффективную работу образовательных и иных организаций, подведомственных региональному Министерству образования. Оно определяет ключевые аспекты трудовых отношений, в том числе общие условия оплаты труда, гарантии, компенсации и льготы работников.</p>
+                            <p>Благодарим Екатерину Викторовну и всех коллег из Министерства образования за сотрудничество с Вологодской областной организацией Общероссийского Профсоюза образования. Заключая Отраслевое соглашение, мы содействуем защите прав педагогических работников, ведём постоянную работу по совершенствованию условий и оплаты труда педагогов.</p>
+                            <p>В этот раз проделали большую работу по внесению изменений в раздел, связанный с аттестацией педагогических работников, изменили разделы, содержащие ссылки на новые приказы, регулирующие рабочее время педагогов.</p>
+                            <p>После регистрации в Министерстве труда и занятости области опубликуем текст Соглашения.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Правовая основа деятельности профсоюзной организации -->
+                <section id="pravovaya-osnova">
+                    <h2>Правовая основа деятельности профсоюзной организации</h2>
+                    <div class="card">
+                        <div class="text-content">
+                            <p>В БПОУ ВО "Кадуйский энергетический колледж" создана первичная профсоюзная организация работников и студентов.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Документы -->
+                <section id="dokumenty">
+                    <h2>Документы</h2>
+                    <div class="card">
+                        <div class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EB4856" stroke-width="1.5">
+                                        <path d="M4 4H20V20H4V4Z" stroke="currentColor" fill="white"/>
+                                        <path d="M8 8H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 16H13" stroke="currentColor" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <a href="#" class="document-title">Устав профессионального союза работников народного образования и науки Российской Федерации</a>
+                                    <div class="document-size">2 Мб</div>
+                                </div>
+                            </div>
+                            <div class="document-download">
+                                <a href="#" class="download-link">Скачать</a>
+                                <a href="#" class="download-link">Открыть</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Персональные данные -->
+                <div class="personal-data-policy">
+                    Информация размещена на официальном сайте с учётом требований Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных», в рамках Политики в отношении обработки персональных данных и на основании заявления работника
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-nav">
+                    <div class="sidebar-nav-title">На этой странице</div>
+                    <ul class="sidebar-nav-list">
+                        <li><a href="#metodicheskie-materialy">Методические материалы</a></li>
+                        <li><a href="#mery-podderzhki">Меры поддержки молодых преподавателей</a></li>
+                        <li><a href="#attestatsiya">Аттестация и повышение квалификации</a></li>
+                        <li><a href="#profsoyuz">Профсоюзная организация</a></li>
+                        <li><a href="#pravovaya-osnova">Правовая основа деятельности профсоюзной организации</a></li>
+                        <li><a href="#dokumenty">Документы</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const burger = document.querySelector('.burger-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeBtn = document.querySelector('.mobile-close');
+        const overlay = document.querySelector('.menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        if (burger) burger.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+    </script>
+</body>
+</html>

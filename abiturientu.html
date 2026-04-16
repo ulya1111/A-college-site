@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КЭК - Абитуриентам</title>
+
+    <!-- Шрифт Mandali -->
+    <link href="https://fonts.googleapis.com/css2?family=Mandali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background: linear-gradient(135deg, #F8F5F5 0%, #EFEAEA 100%);
+            color: #4A3B3B;
+        }
+
+        :root {
+            --primary: #EB4856;
+            --primary-hover: #D43F4C;
+            --primary-light: rgba(235, 72, 86, 0.1);
+            --text-dark: #4A3B3B;
+            --text-medium: #6B5C5C;
+            --border: #E5E5E5;
+        }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(235, 72, 86, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(235, 72, 86, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            font-style: italic;
+            background: linear-gradient(135deg, #EB4856, #BF5050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s;
+            z-index: 200;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 80%;
+            max-width: 320px;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding: 80px 24px 24px;
+            overflow-y: auto;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-dropdown-title {
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px;
+            color: var(--text-dark);
+        }
+
+        .mobile-subnav {
+            padding-left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .mobile-subnav a {
+            font-size: 15px;
+            color: var(--text-medium);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .mobile-subnav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-buttons {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        /* Main content */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-medium);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb .active {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2E2424;
+            margin-bottom: 24px;
+            margin-top: 48px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Layout */
+        .two-columns {
+            display: flex;
+            gap: 48px;
+        }
+
+        .main-col {
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        /* Sidebar nav */
+        .sidebar-nav {
+            position: sticky;
+            top: 90px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-nav-title {
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-nav-list {
+            list-style: none;
+        }
+
+        .sidebar-nav-list li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav-list a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav-list a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Specialty cards grid */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .specialty-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            display: block;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .specialty-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .specialty-content {
+            padding: 20px;
+        }
+
+        .specialty-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* Section header with link */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+        }
+
+        .section-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Info rows */
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            width: 160px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .info-value {
+            flex: 1;
+            color: var(--text-medium);
+        }
+
+        .info-value a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tile links */
+        .tile-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .tile-link:hover {
+            transform: translateX(4px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .tile-text {
+            font-weight: 500;
+        }
+
+        .tile-arrow {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        /* Document item */
+        .document-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .document-item:last-child {
+            border-bottom: none;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .document-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .document-title {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .document-title:hover {
+            text-decoration: underline;
+        }
+
+        .document-size {
+            font-size: 13px;
+            color: var(--text-medium);
+            margin-top: 4px;
+        }
+
+        .document-download {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .download-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .download-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Text content */
+        .text-content {
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        .text-content p {
+            margin-bottom: 16px;
+        }
+
+        .text-content a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .text-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .two-columns {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                order: -1;
+                margin-bottom: 32px;
+            }
+            .sidebar-nav {
+                position: static;
+            }
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav, .header-actions {
+                display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 24px 16px;
+            }
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+            .tiles-grid {
+                grid-template-columns: 1fr;
+            }
+            .document-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .document-download {
+                margin-left: 44px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .info-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .info-label {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <header class="header">
+        <div class="header-container">
+            <div class="header-row">
+                <a href="/" class="logo">КЭК</a>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Главная</a>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger">О колледже ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">История</a>
+                            <a href="#" class="dropdown-item">Руководство</a>
+                            <a href="#" class="dropdown-item">Документы</a>
+                            <a href="#" class="dropdown-item">Вакансии</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <span class="nav-link dropdown-trigger active">Абитуриенту ▼</span>
+                        <div class="dropdown-content">
+                            <a href="#" class="dropdown-item">Приемная комиссия</a>
+                            <a href="#" class="dropdown-item">Специальности</a>
+                            <a href="#" class="dropdown-item">Правила приема</a>
+                            <a href="#" class="dropdown-item">Часто задаваемые вопросы</a>
+                        </div>
+                    </div>
+                    <a href="/studentam/" class="nav-link">Студентам</a>
+                    <a href="/spetsialnosti/" class="nav-link">Специальности</a>
+                    <a href="/3d-kolledzh/" class="nav-link">3D колледж</a>
+                    <a href="/kontakty/" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-primary">Подать заявление</button>
+                </div>
+                <button class="burger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close">✕</button>
+        <nav class="mobile-nav">
+            <a href="/" class="mobile-nav-link">Главная</a>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">О колледже ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">История</a>
+                    <a href="#">Руководство</a>
+                    <a href="#">Документы</a>
+                    <a href="#">Вакансии</a>
+                </div>
+            </div>
+            <div class="mobile-dropdown">
+                <div class="mobile-dropdown-title">Абитуриенту ▼</div>
+                <div class="mobile-subnav">
+                    <a href="#">Приемная комиссия</a>
+                    <a href="#">Специальности</a>
+                    <a href="#">Правила приема</a>
+                    <a href="#">Часто задаваемые вопросы</a>
+                </div>
+            </div>
+            <a href="/studentam/" class="mobile-nav-link">Студентам</a>
+            <a href="/spetsialnosti/" class="mobile-nav-link">Специальности</a>
+            <a href="/3d-kolledzh/" class="mobile-nav-link">3D колледж</a>
+            <a href="/kontakty/" class="mobile-nav-link">Контакты</a>
+        </nav>
+        <div class="mobile-buttons">
+            <button class="btn-primary w-100">Подать заявление</button>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <div class="breadcrumb">
+            <a href="/">Главная</a>
+            <span>/</span>
+            <span class="active">Абитуриентам</span>
+        </div>
+
+        <h1>Абитуриентам</h1>
+
+        <div class="two-columns">
+            <div class="main-col">
+                <!-- Специальности -->
+                <section id="spetsialnosti">
+                    <div class="section-header">
+                        <h2>Специальности</h2>
+                        <a href="/spetsialnosti/" class="section-link">Все специальности и профессии →</a>
+                    </div>
+                    <div class="specialties-grid">
+                        <a href="#" class="specialty-card">
+                            <img src="img/image.jpeg" alt="Теплоснабжение" class="specialty-image" onerror="this.src='https://placehold.co/336x189/EB4856/white?text=13.02.02'">
+                            <div class="specialty-content">
+                                <div class="specialty-title">13.02.02 Теплоснабжение и теплотехническое оборудование</div>
+                            </div>
+                        </a>
+                        <a href="#" class="specialty-card">
+                            <img src="img/image (3).jpeg" alt="Электрические станции" class="specialty-image" onerror="this.src='https://placehold.co/336x189/EB4856/white?text=13.02.12'">
+                            <div class="specialty-content">
+                                <div class="specialty-title">13.02.12 Электрические станции, сети, их релейная защита и автоматизация</div>
+                            </div>
+                        </a>
+                        <a href="#" class="specialty-card">
+                            <img src="img/image (1).jpeg" alt="Защита в ЧС" class="specialty-image" onerror="this.src='https://placehold.co/336x189/EB4856/white?text=20.02.02'">
+                            <div class="specialty-content">
+                                <div class="specialty-title">20.02.02 Защита в чрезвычайных ситуациях</div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Приёмная кампания -->
+                <section id="priemnaya-kampaniya">
+                    <div class="section-header">
+                        <h2>Приёмная кампания</h2>
+                        <a href="/abiturientam/priemnaya-kampaniya/" class="section-link">Подробнее →</a>
+                    </div>
+                    <div class="card">
+                        <h4>Контакты</h4>
+                        <div class="info-row">
+                            <div class="info-label">Адрес</div>
+                            <div class="info-value">162511, Вологодская область, Кадуйский район, п. Кадуй, ул. Кирова д. 54</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Режим и график работы</div>
+                            <div class="info-value">пн — пт: 08:00—16:00<br>сб — вс: выходные<br>праздничные дни — выходные</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Контактный телефон</div>
+                            <div class="info-value"><a href="tel:+78174221124">+7(81742)2-11-24</a></div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Электронная почта</div>
+                            <div class="info-value"><a href="mailto:kaduienergycol@kpt35.ru">kaduienergycol@kpt35.ru</a></div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Сайт</div>
+                            <div class="info-value"><a href="https://spo35-kaduienrgycol.gosuslugi.ru/" target="_blank">https://spo35-kaduienrgycol.gosuslugi.ru/</a></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Дополнительные сведения -->
+                <section id="dopolnitelnye-svedeniya">
+                    <h2>Дополнительные сведения</h2>
+                    <div class="tiles-grid">
+                        <a href="/abiturientam/vstupitelnye-ispytaniya/" class="tile-link">
+                            <span class="tile-text">Вступительные испытания</span>
+                            <span class="tile-arrow">→</span>
+                        </a>
+                        <a href="/abiturientam/obrazovatelnoe-kreditovanie/" class="tile-link">
+                            <span class="tile-text">Образовательное кредитование</span>
+                            <span class="tile-arrow">→</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Поступление -->
+                <section id="postuplenie">
+                    <h2>Поступление</h2>
+                    <div class="card">
+                        <div class="text-content">
+                            <p>Документы о приеме на обучение в колледж в 2026 году принимаются:</p>
+                            <p>- через Единый портал государственных услуг <a href="http://www.gosuslugi.ru/10171/1/form">http://www.gosuslugi.ru/10171/1/form</a>;</p>
+                            <p>- по электронной почте колледжа <a href="mailto:kaduienergycol@kpt35.ru">kaduienergycol@kpt35.ru</a>;</p>
+                            <p>- почтовым отправлением через операторов почтовой связи <em>(заказным письмом с уведомлением);</em></p>
+                            <p>- в приемной комиссии колледжа.</p>
+                            <p>Телефон приемной комиссии: <strong>8 (81742) 2-11-24</strong></p>
+                            <p>Время работы: с 8.00 до 16.00<br>суббота, воскресенье – выходной день.</p>
+                            <p>Обращайтесь, пожалуйста, ответим на все Ваши вопросы.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Документы -->
+                <section id="dokumenty">
+                    <h2>Документы</h2>
+                    <div class="card">
+                        <div class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EB4856" stroke-width="1.5">
+                                        <path d="M4 4H20V20H4V4Z" stroke="currentColor" fill="white"/>
+                                        <path d="M8 8H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 16H13" stroke="currentColor" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <a href="#" class="document-title">Правила приема на 2026 год с изменениями</a>
+                                    <div class="document-size">1 Мб</div>
+                                </div>
+                            </div>
+                            <div class="document-download">
+                                <a href="#" class="download-link">Скачать</a>
+                                <a href="#" class="download-link">Открыть</a>
+                            </div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EB4856" stroke-width="1.5">
+                                        <path d="M4 4H20V20H4V4Z" stroke="currentColor" fill="white"/>
+                                        <path d="M8 8H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 16H13" stroke="currentColor" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <a href="#" class="document-title">Об установлении оплаты за проживание в общежитии студентам на 2026-2027 гг</a>
+                                    <div class="document-size">31 Кб</div>
+                                </div>
+                            </div>
+                            <div class="document-download">
+                                <a href="#" class="download-link">Скачать</a>
+                                <a href="#" class="download-link">Открыть</a>
+                            </div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EB4856" stroke-width="1.5">
+                                        <path d="M4 4H20V20H4V4Z" stroke="currentColor" fill="white"/>
+                                        <path d="M8 8H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-linecap="round"/>
+                                        <path d="M8 16H13" stroke="currentColor" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <a href="#" class="document-title">О стоимости обучения на 1 курсе на 2026-2027 гг</a>
+                                    <div class="document-size">24 Кб</div>
+                                </div>
+                            </div>
+                            <div class="document-download">
+                                <a href="#" class="download-link">Скачать</a>
+                                <a href="#" class="download-link">Открыть</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-nav">
+                    <div class="sidebar-nav-title">На этой странице</div>
+                    <ul class="sidebar-nav-list">
+                        <li><a href="#spetsialnosti">Специальности</a></li>
+                        <li><a href="#priemnaya-kampaniya">Приёмная кампания</a></li>
+                        <li><a href="#dopolnitelnye-svedeniya">Дополнительные сведения</a></li>
+                        <li><a href="#postuplenie">Поступление</a></li>
+                        <li><a href="#dokumenty">Документы</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const burger = document.querySelector('.burger-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeBtn = document.querySelector('.mobile-close');
+        const overlay = document.querySelector('.menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        if (burger) burger.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+    </script>
+</body>
+</html>
